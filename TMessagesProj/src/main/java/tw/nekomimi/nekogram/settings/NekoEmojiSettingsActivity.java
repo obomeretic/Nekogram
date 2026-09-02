@@ -428,8 +428,11 @@ public class NekoEmojiSettingsActivity extends BaseNekoSettingsActivity implemen
                     progressDialog.dismiss();
                     progressDialog = null;
                 }
-                notifyItemRangeInserted(emojiStartRow + emojiPacks.size(), finalCount);
-                updateRows();
+                if (finalCount > 0) {
+                    final int firstNewRow = emojiStartRow + emojiPacks.size();
+                    updateRows();
+                    notifyItemRangeInserted(firstNewRow, finalCount);
+                }
             });
         });
     }
